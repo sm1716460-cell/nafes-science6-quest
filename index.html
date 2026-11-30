@@ -3,7 +3,7 @@
 <head>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/jsm/"}}</script>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<script>(function(){var V="1796060054";try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(v&&v!==V&&!sessionStorage.getItem("nafes_rl_"+v)){sessionStorage.setItem("nafes_rl_"+v,"1");location.replace(location.pathname+"?v="+v+location.hash);}}).catch(function(){});}catch(e){}})();</script>
+<script>(function(){var V="1796064166";try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(v&&v!==V&&!sessionStorage.getItem("nafes_rl_"+v)){sessionStorage.setItem("nafes_rl_"+v,"1");location.replace(location.pathname+"?v="+v+location.hash);}}).catch(function(){});}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Little Andalus Science Quest</title>
@@ -576,7 +576,7 @@ td.nm{font-weight:800;color:var(--pd);cursor:pointer;text-decoration:underline d
 <section id="quiz" class="screen">
  <div class="bg" id="qbg" style="background-image:url(img/bg_quiz.webp)"></div>
  <div class="top">
-  <button class="ibtn" id="qHome" aria-label="Back to map"><img src="img/btn_home.webp" alt=""></button><button class="wkb" id="qWeek" aria-label="Back to this week's missions" title="Week missions">📋</button>
+  <button class="ibtn" id="qHome" aria-label="Back to map"><img src="img/btn_home.webp" alt=""></button><button class="wkb" id="qWkBtn" aria-label="Back to this week's missions" title="Week missions">📋</button>
   <div class="prog"><div class="bar"><i id="qBar" style="width:0"></i></div><span class="chip" id="qCount">1 / 10</span></div>
   <span class="chip hide-sm" id="qStreak">🔥 0</span>
   <button class="round" id="qSound" aria-label="Sound on/off">🔊</button>
@@ -1131,7 +1131,7 @@ function askLeave(wk){
   <div class="racts"><button class="btn teal" data-close>Keep playing</button>${Q && !Q.custom && Q.w ? `<button class="btn" id="bQuit" data-wk="1">📋 Week missions</button>` : ""}<button class="btn cor" id="bQuit2">🏠 Main map</button></div>`);
 }
 $("#qHome").onclick = () => askLeave(false);
-$("#qWeek").onclick = () => askLeave(true);
+$("#qWkBtn").onclick = () => askLeave(true);
 window.askLeave = askLeave;
 $("#modal").addEventListener("click", e => { const b = e.target.closest("#bQuit,#bQuit2"); if (b){ const wi = b.dataset.wk && Q && !Q.custom ? Q.wi : null; closeModal(); if (window.speechSynthesis) speechSynthesis.cancel(); bankCoins(); clearTimers(); Q = null; G = null; document.querySelectorAll(".gnext,.mbox").forEach(x => x.remove()); goHome(); if (wi != null) setTimeout(() => openWeek(wi), 350); } });
 
@@ -1752,7 +1752,7 @@ function startGame(wi, mi, qs, custom){
  gQuestion();
 }
 function gSay(t, cls, pose){ $("#gBub").textContent = t; $("#gBub").className = "gbub " + (cls || ""); if (pose) $("#gOwl").src = "img/" + pose + ".webp"; }
-function later(fn, ms){ const t = setTimeout(fn, ms); G && G.timers.push(t); return t; }
+function later(fn, ms){ const g0 = G; const t = setTimeout(() => { if (!g0 || G === g0) fn(); }, ms); G && G.timers.push(t); return t; }
 function clearTimers(){ if (G) G.timers.forEach(clearTimeout); }
 function floaty(text, x, y){ const d = document.createElement("div"); d.className = "floaty"; d.textContent = text; d.style.left = x + "px"; d.style.top = y + "px"; $("#gfx").appendChild(d); setTimeout(() => d.remove(), 1300); }
 function centerOf(el){ const r = el.getBoundingClientRect(); return { x: r.left + r.width/2, y: r.top + r.height/2 }; }
@@ -5818,6 +5818,7 @@ function makeRace3D(theme){
 
  /* ---------- spawning ---------- */
  function spawnAt(z){
+  if (!W) return;
   const T = W.T, r = Math.random(), inGate = s.gate && z < s.gate.z + 70 && z > s.gate.z - 12;
   if (r < .45 || inGate){ const ln = Math.random() * NL | 0, n = 3 + (Math.random() * 3 | 0);
    for (let k = 0; k < n; k++){ const m = new T.Mesh(W.coinGeo, W.coinMats); m.position.set(laneX(ln), 1 + Hy(z - k * 2.4), z - k * 2.4); W.scene.add(m); s.objs.push({ t:"coin", m, x:laneX(ln), z:z - k * 2.4 }); } return; }
@@ -5845,7 +5846,7 @@ function makeRace3D(theme){
   const G0 = { g, z, n, pw, panels, done:false, px:k => -HALF + (k + .5) * pw, kill:k => { const p = panels[k]; if (p){ p.material.opacity = .25; } } };
   s.deadOpt.forEach(k => G0.kill(k)); return G0;
  }
- function ask(){ s.state = "pre"; s.deadOpt = new Set(); P.ask(); later(() => { geo(); const dist = s.speed * readT() * .38 + 75; s.gate = makeGate(s.z - dist);
+ function ask(){ s.state = "pre"; s.deadOpt = new Set(); P.ask(); later(() => { if (dead || !W) return; geo(); const dist = s.speed * readT() * .38 + 75; s.gate = makeGate(s.z - dist);
    s.objs = s.objs.filter(o => { if (o.t === "en" && o.z < s.z && o.z > s.gate.z - 15){ clearObj(o); return false; } return true; }); s.state = "q"; s.auto = -1; }, 60); }
  function choose(k){
   if (s.state !== "q" || Q.answered) return; const gt = s.gate; gt.done = true; s.auto = -1;
@@ -6196,7 +6197,7 @@ applyMode = function(){
 ["back1","back2","back3","back4","back5","back6","ob_qgate","ob_log","ob_laser","pc_laugh"].forEach(g2);
 window.__dbg = { wallet:() => wallet(), G:() => G, prof:() => prof(), save:p => saveProf(p), start:(a,b,c) => startGame(a,b,c), ooh:f => outOfHearts(f), WEEKS:() => WEEKS };
 window.__ckQ = () => { const it = Q && Q.items[Q.i]; return it ? it.order.indexOf(it.q.a) : -1; };
-window.__arc = { test(kind, wi = 0, mi = 0){ FORCE = kind; try { startMission(wi, mi); } finally { FORCE = ""; } }, startArc, stopArc, openBoard, openIsland, openCrystals, crystalCount };
+window.__arc = { plan(){ return WEEKS.map((w, wi) => ({ wi, n:w.n, type:w.type, title:w.title, m:w.missions.map((_, mi) => gameFor(w, mi)) })); }, test(kind, wi = 0, mi = 0){ FORCE = kind; try { startMission(wi, mi); } finally { FORCE = ""; } }, startArc, stopArc, openBoard, openIsland, openCrystals, crystalCount };
 })();
 
 /* =====================================================================
@@ -6328,7 +6329,12 @@ const stage = $("#lStage");
 let CUR = null;      // { lab, i }
 let TIMERS = [];
 const lt = (fn, ms) => { const t = setTimeout(fn, ms); TIMERS.push(t); return t; };
-const stopAll = () => { TIMERS.forEach(clearTimeout); TIMERS = []; if (CUR && CUR.stop) { CUR.stop(); CUR.stop = null; } if (window.speechSynthesis) speechSynthesis.cancel(); };
+/* every loop/timer a lab station starts dies when the student leaves that station */
+let LGEN = 0; const labOn = () => { const l = document.getElementById("lab"); return !!(l && l.classList.contains("on")); };
+{ const _raf = window.requestAnimationFrame.bind(window), _si = window.setInterval.bind(window);
+  window.requestAnimationFrame = cb => { if (!labOn()) return _raf(cb); const g = LGEN; return _raf(t => { if (g === LGEN) cb(t); }); };
+  window.setInterval = (fn, ms, ...a) => { const id = _si(fn, ms, ...a); if (labOn()) TIMERS.push(id); return id; }; }
+const stopAll = () => { LGEN++; TIMERS.forEach(clearTimeout); TIMERS = []; if (CUR && CUR.stop) { CUR.stop(); CUR.stop = null; } if (window.speechSynthesis) speechSynthesis.cancel(); };
 
 function speak(t){
  if (!window.speechSynthesis || !SOUND) return; speechSynthesis.cancel();
@@ -6954,7 +6960,7 @@ function quizBox(el){ let d = el.querySelector(":scope > .qbox"); if (!d){ d = d
 function cardsStation(lab, cards){
  return { id:"cards", icon:"🃏", short:"Flash Cards", title:"Flash Cards & Smart Notes", render(el, api){
   el.innerHTML = `<div class="lcard"><div class="lrow" style="justify-content:space-between"><h2 style="margin:0">🃏 Flash Cards</h2><div class="lrow"><button class="lbtn y" id="fcAll">🔄 Flip all</button><button class="lbtn t" id="fcNotes">📝 Smart Notes (print)</button></div></div>
-   <p>Say the meaning out loud, then tap to check! <b id="fcN">0</b>/${cards.length} flipped</p><div class="fgrid">${shuffle(cards.slice()).map(([e, t, d]) => `<div class="flip"><div><div class="f">${e.length > 3 ? `<img src="${I2(e)}" alt="" style="height:55%;max-width:80%;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))">` : `<span class="em">${e}</span>`}<b>${t}</b></div><div class="b">${d}</div></div></div>`).join("")}</div></div>`;
+   <p>Say the meaning out loud, then tap to check! <b id="fcN">0</b>/${cards.length} flipped</p><div class="fgrid">${shuffle(cards.slice()).map(([e, t, d]) => `<div class="flip"><div><div class="f">${/^[\w-]{4,}$/.test(e) ? `<img src="${I2(e)}" alt="" style="height:55%;max-width:80%;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))">` : `<span class="em">${e}</span>`}<b>${t}</b></div><div class="b">${d}</div></div></div>`).join("")}</div></div>`;
   const fl = new Set();
   el.querySelectorAll(".flip").forEach((c, i) => c.onclick = () => { c.classList.toggle("on"); fl.add(i); $("#fcN").textContent = fl.size; sfx.tap(); if (fl.size === cards.length && !el.dataset.d){ el.dataset.d = 1; api.hoot("You reviewed every card! 🧠✨", "m_star"); api.done(); } });
   $("#fcAll").onclick = () => el.querySelectorAll(".flip").forEach(c => c.classList.toggle("on"));
@@ -10047,9 +10053,9 @@ function heroReact(ok){
  const h = document.createElement("img"); h.className = "fxhero " + (ok ? "ok" : "bad"); h.src = hero(ok ? "cheer" : "dizzy"); h.alt = ""; document.body.appendChild(h); fxh = h;
  setTimeout(() => { if (fxh === h){ h.remove(); fxh = null; } }, 1700);
 }
-const inPlay = () => ["quiz", "game", "arc"].some(id => { const e = document.getElementById(id); return e && e.classList.contains("on"); });
+const inPlay = () => ["game", "arc"].some(id => { const e = document.getElementById(id); return e && e.classList.contains("on"); });
 const _ok = sfx.ok, _bad = sfx.bad;
-sfx.ok = function(){ _ok(); if (inPlay() && !(typeof G !== "undefined" && G && G.kind === "jump")){ heroReact(true); starRain(10); } };
+sfx.ok = function(){ _ok(); if (inPlay() && !(typeof G !== "undefined" && G && G.kind === "jump")){ heroReact(true); starRain(10); } else { const q = document.getElementById("quiz"); if (q && q.classList.contains("on")) starRain(10); } };
 sfx.bad = function(){ _bad(); if (inPlay() && !(typeof G !== "undefined" && G && G.kind === "jump")) heroReact(false); };
 confetti = function(n = 60){ starRain(Math.min(32, Math.ceil(n / 3) + 6)); };
 window.FX = { starRain, heroReact, hero };
@@ -10074,7 +10080,7 @@ const k2 = document.createElement("style"); k2.textContent = "@keyframes heroyay
  const st = D.createElement("style");
  st.textContent = `#fsFab{position:fixed;left:0;top:66%;transform:translateY(-50%);z-index:2147483000;width:30px;height:46px;border:2px solid #6e451a;border-left:0;border-radius:0 14px 14px 0;
   background:linear-gradient(180deg,#3a4862,#26314a);color:#ffe9b0;box-shadow:0 0 0 2px #d9a84e,0 4px 10px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;opacity:.85;touch-action:manipulation}
-  #fsFab:hover{opacity:1}#fsFab svg{width:20px;height:20px}#fsFab.off{display:none}`;
+  #fsFab:hover{opacity:1}@media (max-width:560px){#fsFab{width:22px;height:40px;opacity:.55;border-radius:0 10px 10px 0}#fsFab svg{width:14px;height:14px}}#fsFab svg{width:20px;height:20px}#fsFab.off{display:none}`;
  D.head.appendChild(st);
  const b = D.createElement("button"); b.id = "fsFab"; b.type = "button";
  const ico = () => { const on = !!fsEl(); b.title = on ? "Exit full screen" : "Full screen"; b.setAttribute("aria-label", b.title);
@@ -10217,6 +10223,14 @@ const k2 = document.createElement("style"); k2.textContent = "@keyframes heroyay
  goHome = function(){ _gh.apply(this, arguments); addBtn(); badge(); if (pending().length && !(el && el.classList.contains("on"))) setTimeout(() => { const ov = document.getElementById("ov"); if (ov && ov.classList.contains("on")) return; if (document.getElementById("home") && document.getElementById("home").classList.contains("on") && pending().length) open(true); }, 1200); };
  document.addEventListener("DOMContentLoaded", addBtn); setTimeout(addBtn, 500);
 })();
+/* phone: map buttons in two tidy rows, all visible */
+(function(){ const st = document.createElement("style"); st.textContent = `@media (max-width:560px){
+.mapbar{flex-wrap:wrap;justify-content:center;gap:7px 8px;max-width:330px;margin:0 auto;padding-bottom:calc(8px + var(--safe-b))}
+.mapbar .round,.mapbar #bRace,.mapbar #bTop,.mapbar #bPass,.mapbar #bLab{width:50px!important;height:50px!important;flex:none}
+.mapbar #bMist{width:50px;height:50px;padding:0;border-radius:50%;font-size:0;flex:none;display:grid;place-items:center;position:relative}
+.mapbar #bMist:before{content:"🔍";font-size:23px}
+.mapbar #bMist #mistN{position:absolute;top:-6px;right:-6px;font-size:11px;background:#e53935;color:#fff;border-radius:99px;padding:1px 5px;border:2px solid #fff;line-height:1.2}
+.mapbar #bMist #mistN:empty{display:none}}`; document.head.appendChild(st); })();
 
 /* =====================================================================
    🚀 GALAXY RACE — 3D anime lane racer (three.js, loaded on demand)
