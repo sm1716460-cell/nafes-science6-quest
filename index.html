@@ -3,7 +3,7 @@
 <head>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/jsm/"}}</script>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<script>(function(){var V="1796058998";try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(v&&v!==V&&!sessionStorage.getItem("nafes_rl_"+v)){sessionStorage.setItem("nafes_rl_"+v,"1");location.replace(location.pathname+"?v="+v+location.hash);}}).catch(function(){});}catch(e){}})();</script>
+<script>(function(){var V="1796059733";try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(v&&v!==V&&!sessionStorage.getItem("nafes_rl_"+v)){sessionStorage.setItem("nafes_rl_"+v,"1");location.replace(location.pathname+"?v="+v+location.hash);}}).catch(function(){});}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Little Andalus Science Quest</title>
@@ -10125,7 +10125,7 @@ const k2 = document.createElement("style"); k2.textContent = "@keyframes heroyay
 #pp .pp-f{flex:1;display:flex;flex-direction:column;gap:2cqw;font-size:2.7cqw}
 #pp .pp-f i{display:block;font-style:normal;color:#9a7b4a;font-weight:800;font-size:2.3cqw;letter-spacing:.3cqw;text-transform:uppercase}
 #pp .pp-f b{font-size:3.6cqw;color:#2a237a}
-#pp .pp-sig{margin-top:auto;text-align:center}#pp .pp-sig b{font:italic 700 5cqw Georgia,serif;color:#2a237a;display:block;border-bottom:.3cqw solid #c9a76a;padding-bottom:1cqw;margin:0 15%}#pp .pp-sig small{font-size:2.5cqw;color:#9a7b4a;font-weight:800;letter-spacing:.3cqw}
+#pp .pp-sigs{margin-top:auto;display:flex;gap:4cqw}#pp .pp-sig{flex:1;text-align:center}#pp .pp-sig b{font:italic 700 4.1cqw Georgia,serif;color:#2a237a;display:block;border-bottom:.3cqw solid #c9a76a;padding-bottom:1cqw;white-space:nowrap}#pp .pp-sig small{display:block;margin-top:.8cqw;font-size:2.3cqw;color:#9a7b4a;font-weight:800;letter-spacing:.3cqw}
 #pp .pp-mrz{font:700 2.75cqw 'Courier New',monospace;letter-spacing:.35cqw;color:#5a4a30;background:rgba(255,255,255,.45);padding:1.5cqw 2cqw;border-radius:1cqw;word-break:break-all;line-height:1.5}
 #pp .pp-nav{display:flex;gap:10px;align-items:center;margin-top:30px}
 #pp .pp-nav button{min-width:54px;height:48px;border-radius:14px;border:3px solid #d9a84e;background:linear-gradient(#3a4862,#26314a);color:#ffe9b0;font:900 20px Arial;cursor:pointer;box-shadow:0 4px 0 #6e451a}
@@ -10182,7 +10182,7 @@ const k2 = document.createElement("style"); k2.textContent = "@keyframes heroyay
    const mrz = ("P<LAS<" + nm.toUpperCase().replace(/[^A-Z]+/g, "<") + "<".repeat(40)).slice(0, 38) + "<br>" + (no + "<6<SCIENCE<QUEST" + "<".repeat(40)).slice(0, 38);
    return `<div class="pp-data"><div class="pp-dt"><img src="img/logo.webp" alt=""><div><small>SCIENCE PASSPORT</small><b>Little Andalus International School</b></div></div>
     <div class="pp-id"><div class="pp-ph"><img src="img/p3/h${av}_stand.webp" alt=""></div><div class="pp-f"><div><i>Name</i><b>${esc(nm)}</b></div><div><i>Grade</i><b>6</b></div><div><i>Passport No.</i><b>${no}</b></div><div><i>Date of issue</i><b>${issued}</b></div><div><i>Stamps</i><b>${Object.keys(st).length} / ${studyWeeks().length}</b></div></div></div>
-    <div class="pp-sig"><b>Miss Basma Ahmed</b><small>ISSUING SCIENCE TEACHER</small></div><div class="pp-mrz">${mrz.split("<br>").map(esc).join("<br>")}</div></div>`; }
+    <div class="pp-sigs"><div class="pp-sig"><b>Miss Basma Ahmed</b><small>SCIENCE TEACHER</small></div><div class="pp-sig"><b>Miss Shatha Alorabi</b><small>SCHOOL PRINCIPAL</small></div></div><div class="pp-mrz">${mrz.split("<br>").map(esc).join("<br>")}</div></div>`; }
   const ws = studyWeeks().slice((i - 1) * 3, i * 3), st = stamps();
   return `<div class="pp-hd">VISAS · STAMPS</div>${ws.map((w, k) => { const s = SLOTS[k], n = w.n;
    return `<div class="pp-slot" data-wk="${n}" style="left:${s.x}%;top:${s.y}%;width:${s.s}%">${st[n] ? stamp(INK[(n - 1) % INK.length], n, rotFor(n), fmt(st[n])) : `<div class="pp-empty"><div>WEEK ${n}<small>${esc(w.title || "")}</small></div></div>`}</div>`; }).join("")}<div class="pp-pg">— ${i} —</div>`; }
