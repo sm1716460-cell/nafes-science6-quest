@@ -3,14 +3,14 @@
 <head>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/jsm/"}}</script>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<script>(function(){var V="1795708693";try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(v&&v!==V&&!sessionStorage.getItem("nafes_rl_"+v)){sessionStorage.setItem("nafes_rl_"+v,"1");location.replace(location.pathname+"?v="+v+location.hash);}}).catch(function(){});}catch(e){}})();</script>
+<script>(function(){var V="1796055813";try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(v&&v!==V&&!sessionStorage.getItem("nafes_rl_"+v)){sessionStorage.setItem("nafes_rl_"+v,"1");location.replace(location.pathname+"?v="+v+location.hash);}}).catch(function(){});}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Nafes Science Quest</title>
+<title>Little Andalus Science Quest</title>
 <meta name="theme-color" content="#3b2499">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Nafes Quest">
+<meta name="apple-mobile-web-app-title" content="Science Quest">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="img/icon180.png">
 <link rel="icon" href="img/icon180.png">
@@ -69,7 +69,7 @@ img{user-select:none;-webkit-user-drag:none}
 .brand img{height:66px}
 .brand small{display:block;color:#7a6bb3;font-size:13px;font-weight:800}
 #login h1{font-size:clamp(32px,3.4vw,48px);color:var(--p);margin:6px 0 2px}
-#login h1 span{color:var(--c)}
+#login h1 span{color:var(--c);display:block}
 #login .sub{color:#6b5ca8;margin:0 0 16px;font-size:15px}
 .tabs{display:grid;grid-template-columns:1fr 1fr;background:#efeaff;border-radius:999px;padding:5px;margin-bottom:16px}
 .tabs button{border-radius:999px;padding:10px;font-weight:800;color:#6b5ca8}
@@ -530,8 +530,8 @@ td.nm{font-weight:800;color:var(--pd);cursor:pointer;text-decoration:underline d
  <div class="wrap">
   <img class="owl" src="img/m_wave.webp" alt="Owl scientist waving hello">
   <div class="card">
-   <div class="brand"><img src="img/logo.webp" alt="Andalus International Schools logo"><div><small>Grade 6 Science</small><small>NAFS Exam Preparation</small></div></div>
-   <h1 class="h">Nafes Science <span>Quest</span></h1>
+   <div class="brand"><img src="img/logo.webp" alt="Andalus International Schools logo"><div><small>Grade 6 Science</small><small>Andalus International Schools</small></div></div>
+   <h1 class="h">Little Andalus <span>Science Quest</span></h1>
    <p class="sub">by Miss Basma Ahmed</p>
    <div class="tabs" role="tablist"><button id="tLogin" class="on" type="button">I have an account</button><button id="tNew" type="button">New student</button></div>
    <form id="fLogin" autocomplete="on">
@@ -561,7 +561,7 @@ td.nm{font-weight:800;color:var(--pd);cursor:pointer;text-decoration:underline d
   <button class="round hide-sm" id="bFull" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
   <button class="round" id="bOut" title="Log out" aria-label="Log out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg></button>
  </div>
- <div id="mapScroll"><div class="goalchip hide" id="goalChip"></div><div class="brandchip" id="brandChip"><img src="img/logo.webp" alt="Andalus International Schools logo"><div>Nafes Science Quest<small>Teacher Basma Ahmed</small></div></div><div id="map"></div></div>
+ <div id="mapScroll"><div class="goalchip hide" id="goalChip"></div><div class="brandchip" id="brandChip"><img src="img/logo.webp" alt="Andalus International Schools logo"><div>Little Andalus Science Quest<small>Teacher Basma Ahmed</small></div></div><div id="map"></div></div>
  <div class="mapbar"><button class="round gonly" id="bSpin" title="Daily spin" aria-label="Daily spin">🎡</button><button class="round gonly" id="bShop" title="Shop" aria-label="Shop">🛍️</button><button class="btn race" id="bRace" title="Galaxy Race" aria-label="Galaxy Race">🚀<span class="rl"> Galaxy Race</span></button><button class="btn yel topbtn" id="bTop" title="Top 5 scientists" aria-label="Top 5 scientists">🏆<span class="rl"> Top 5</span></button><button class="btn cor" id="bMist">🔍 My Mistakes <span id="mistN"></span></button><button class="round gonly" id="bAlbum" title="Sticker album" aria-label="Sticker album">📒</button><button class="round gonly" id="bPet" title="My pet" aria-label="My pet">🥚</button></div>
 </section>
 
@@ -612,7 +612,7 @@ td.nm{font-weight:800;color:var(--pd);cursor:pointer;text-decoration:underline d
 <section id="teacher" class="screen">
  <div class="thead">
   <img src="img/logo.webp" alt="Andalus International Schools logo">
-  <div><h2 class="h">Teacher Dashboard</h2><div style="opacity:.85;font-size:14px">Nafes Science Quest · Miss Basma Ahmed</div></div>
+  <div><h2 class="h">Teacher Dashboard</h2><div style="opacity:.85;font-size:14px">Little Andalus Science Quest · Miss Basma Ahmed</div></div>
   <span class="sp"></span>
   <a class="btn ghost" id="tSheet" target="_blank" rel="noopener" style="text-decoration:none">Open Google Sheet</a>
   <button class="btn yel" id="tStu" onclick="const p=document.getElementById('stuPanel');p&&p.scrollIntoView({behavior:'smooth'})">👩‍🎓 Students</button>
@@ -1331,7 +1331,7 @@ function certWin(list, title){
  .ft .dt{min-width:34mm;color:#2a86b8;font-weight:700}.ft .dt span{display:block;color:#26235e;font-weight:400;font-size:3.3mm}</style></head><body>
  ${list.map(x => `<div class="c"><div class="md" style="color:${col[x.rank]}"><b>${x.rank + 1}</b><span>PLACE</span></div><div class="in">
   <p class="t1">Certificate of Achievement</p><p class="t2">${esc(title).toUpperCase()}</p><p class="pr">This certificate is proudly presented to</p>
-  <div class="nm">${esc(x.name)}</div><p class="why">for earning <b>${word[x.rank]} Place</b> in <b>Nafes Science Quest</b>${x.why ? " — " + esc(x.why) : ""}.<br>Keep shining, young scientist!</p></div>
+  <div class="nm">${esc(x.name)}</div><p class="why">for earning <b>${word[x.rank]} Place</b> in <b>Little Andalus Science Quest</b>${x.why ? " — " + esc(x.why) : ""}.<br>Keep shining, young scientist!</p></div>
   <div class="ft"><div><b>Miss Basma Ahmed</b>Science Teacher</div><div class="dt">${esc(x.date || fmtD(new Date()))}<span>Date</span></div><div><b>Miss Shatha Alorabi</b>School Principal</div></div></div>`).join("")}
  <script>const i=new Image();i.onload=i.onerror=()=>setTimeout(()=>print(),900);i.src="${bg}"<\/script></body></html>`);
  w.document.close();
@@ -1708,10 +1708,10 @@ function showCert(wi){
  const s = weekState(progress())[wi], w = s.w;
  const pct = Math.round(s.pct * 100);
  $("#cpaper").innerHTML = `<div class="cin"><img class="clogo" src="img/logo.webp" alt="Andalus International Schools logo">
-  <h1>CERTIFICATE</h1><div class="sub">of Achievement · Nafes Science Quest</div>
+  <h1>CERTIFICATE</h1><div class="sub">of Achievement · Little Andalus Science Quest</div>
   <div class="lead">This certificate is proudly presented to</div>
   <div class="nm">${esc(USER.name)}</div>
-  <div class="what">for successfully completing <b>${esc(weekLabel(w))}: ${esc(w.title)}</b><br>of the Grade 6 Science NAFS preparation program with a score of <b>${pct}%</b>.</div></div>
+  <div class="what">for successfully completing <b>${esc(weekLabel(w))}: ${esc(w.title)}</b><br>of the Little Andalus Grade 6 Science Quest program with a score of <b>${pct}%</b>.</div></div>
   <div class="csig"><div><b>${TEACHER}</b>Science Teacher</div><div><b>${PRINCIPAL}</b>School Principal</div></div>
   <div class="cdate">Andalus International Schools · ${new Date().toLocaleDateString("en-GB", { day:"numeric", month:"long", year:"numeric" })}</div>`;
  $("#cert").classList.add("on");
@@ -2009,7 +2009,7 @@ async function boot(){
  }
 }
 /* =====================================================================
-   Nafes Science Quest — Arcade engine (Phase 1)
+   Little Andalus Science Quest — Arcade engine (Phase 1)
    Science Dash · Potion Kitchen · Science Slice · Real-time Boss
    Daily Board · Science Island · Crystal story
    Uses globals from index.html: Q, G, WEEKS, BANK, PASS, $, esc, pick,
@@ -5683,7 +5683,7 @@ function r3Load(){
 }
 const RACE3D = {
  kart:{ bg:"w5_bg", en:"en5_", ens:["tire", "cone", "robot"], tough:"robot", coin:"w5_coin", boost:"d5_nitro", deco:["d5_flag", "d5_speedo", "d5_trophy", "d5_watch", "d5_compass", "d5_magnet", "d5_rocket", "d5_chute", "d5_apple"],
-  sky:["#4fb3ff", "#bfe6ff", "#ffe7b8"], ground:"#e9c48b", ground2:"#d9a866", road:"#4a4d5c", banner:"NAFES GRAND PRIX", karts:["#1ec8c8", "#9b4dff", "#ffc61a"], win:"🏆 RACE CHAMPION!",
+  sky:["#4fb3ff", "#bfe6ff", "#ffe7b8"], ground:"#e9c48b", ground2:"#d9a866", road:"#4a4d5c", banner:"ANDALUS GRAND PRIX", karts:["#1ec8c8", "#9b4dff", "#ffc61a"], win:"🏆 RACE CHAMPION!",
   tip:"🛞 Dodge the tires — grab ⚡ coins and the 🚀 NITRO!", fact:"🚀 NITRO! A bigger force = a bigger ACCELERATION!" },
  surf:{ bg:"w7_bg", en:"en7_", ens:["crab", "jelly", "speaker"], tough:"crab", coin:"w7_coin", boost:"w7_gem", deco:["d7_lighthouse", "d7_turbine", "d7_solar", "d7_prism", "d7_drum", "d7_megaphone", "d7_bulb", "d7_mirror", "d7_torch"],
   sky:["#29a8ff", "#bfe9ff", "#fff3d6"], ground:"#1e88e5", ground2:"#1976d2", road:"#26c6da", banner:"SURF RUSH", karts:["#26c6da", "#ec407a", "#ffca28"], win:"🏆 SURF CHAMPION!", water:1, car:"surf",
@@ -6895,7 +6895,7 @@ W1.stations.push({ id:"boss", icon:"🏆", short:"Lab Challenge", title:"Lab Cha
 
 /* smart notes — printable one-pager */
 const NOTE_CSS = `.hd{display:flex;align-items:center;gap:14px;border-bottom:3px solid #5B3FD9;padding-bottom:8px}.hd img{height:92px;width:auto}.hd .t{flex:1}.hd .sch{font-weight:900;color:#2a1d5c;font-size:15px}.hd .by{font-weight:800;color:#7a6bb3;font-size:13px}.ft{margin-top:12px;border-top:2px dashed #cbbdf8;padding-top:6px;display:flex;justify-content:space-between;font-size:12px;color:#7a6bb3;font-weight:700}.ft img{height:30px;vertical-align:middle}`;
-const noteHead = lab => { const logo = new URL("img/logo.webp", location.href).href; return `<div class="hd"><img src="${logo}" alt="Andalus International Schools"><div class="t"><h1>🦉 Smart Notes · ${lab.label}</h1><div class="sch">Andalus International Schools · Grade 6 Science</div><div class="by">Prepared by Miss Basma Ahmed · Nafes Science Quest</div></div></div>`; };
+const noteHead = lab => { const logo = new URL("img/logo.webp", location.href).href; return `<div class="hd"><img src="${logo}" alt="Andalus International Schools"><div class="t"><h1>🦉 Smart Notes · ${lab.label}</h1><div class="sch">Andalus International Schools · Grade 6 Science</div><div class="by">Prepared by Miss Basma Ahmed · Little Andalus Science Quest</div></div></div>`; };
 const noteFoot = () => `<div class="ft"><span><img src="${new URL("img/logo.webp", location.href).href}" alt=""> Andalus International Schools</span><span>Name: ____________________ &nbsp; Class: ______</span><span>© Miss Basma Ahmed</span></div>`;
 function smartNotes(lab){
  if (lab.notes){
