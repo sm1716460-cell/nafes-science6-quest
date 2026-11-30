@@ -3,7 +3,7 @@
 <head>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/jsm/"}}</script>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<script>(function(){var V="1796057706";try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(v&&v!==V&&!sessionStorage.getItem("nafes_rl_"+v)){sessionStorage.setItem("nafes_rl_"+v,"1");location.replace(location.pathname+"?v="+v+location.hash);}}).catch(function(){});}catch(e){}})();</script>
+<script>(function(){var V="1796058231";try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(v&&v!==V&&!sessionStorage.getItem("nafes_rl_"+v)){sessionStorage.setItem("nafes_rl_"+v,"1");location.replace(location.pathname+"?v="+v+location.hash);}}).catch(function(){});}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Little Andalus Science Quest</title>
@@ -506,18 +506,18 @@ td.nm{font-weight:800;color:var(--pd);cursor:pointer;text-decoration:underline d
 #cert{position:fixed;inset:0;z-index:40;background:rgba(20,8,60,.8);display:none;align-items:center;justify-content:center;padding:14px;flex-direction:column;gap:12px;overflow:auto}
 #cert.on{display:flex}
 .cpaper{position:relative;width:min(1000px,96vw,calc((100vh - 110px) * 1.414));aspect-ratio:1.414;background:#fff url(img/cert_frame.webp) center/100% 100% no-repeat;color:#2c1a7a;font-family:Nunito,sans-serif;container-type:inline-size}
-.cin{position:absolute;inset:11% 12% 20%;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:flex-start}
+.cin{position:absolute;inset:9% 12% 20%;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:flex-start}
 .cin .clogo{height:15cqw;margin-top:-2.5cqw}
 .cin h1{font:800 5cqw/1 var(--hf);color:#5B3FD9;margin:.8cqw 0 0;letter-spacing:.05em}
 .cin .sub{font-size:1.7cqw;color:#8a7cc7;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
 .cin .lead{font-size:1.8cqw;margin:1.6cqw 0 .3cqw;color:#6b5ca8}
 .cin .nm{font:800 5.4cqw/1.05 var(--hf);color:#2c1a7a;border-bottom:.25cqw solid #FFC93C;padding:0 3cqw .4cqw}
-.cin .what{font-size:1.9cqw;margin-top:1.2cqw;line-height:1.35;max-width:80%}
+.cin .what{font-size:1.8cqw;margin-top:1cqw;line-height:1.3;max-width:80%}
 .cin .what b{color:#5B3FD9}
-.csig{position:absolute;bottom:13%;left:13%;right:13%;display:flex;justify-content:space-between;align-items:flex-end}
-.csig div{text-align:center;width:30%;font-size:1.55cqw;color:#6b5ca8}
-.csig b{display:block;font:800 2cqw var(--hf);color:#2c1a7a;border-top:.18cqw solid #bba9ff;padding-top:.5cqw;margin-top:2.2cqw}
-.cdate{position:absolute;bottom:7.5%;left:0;right:0;text-align:center;font-size:1.4cqw;color:#8a7cc7}
+.csig{position:absolute;bottom:26.5%;left:19%;right:19%;display:flex;justify-content:space-between;align-items:flex-end}
+.csig div{text-align:center;width:34%;font-size:1.45cqw;color:#6b5ca8;background:rgba(255,255,255,.85);border-radius:1cqw;padding:0 .6cqw .3cqw}
+.csig b{display:block;font:800 1.85cqw var(--hf);color:#2c1a7a;border-top:.18cqw solid #bba9ff;padding-top:.5cqw;margin-top:1cqw}
+.cdate{position:absolute;bottom:28%;left:38%;right:38%;text-align:center;font-size:1.3cqw;color:#8a7cc7;font-weight:700;line-height:1.35}
 .cacts{display:flex;gap:10px}
 @media print{
  @page{size:A4 landscape;margin:0}
@@ -1720,7 +1720,7 @@ function showCert(wi){
   <div class="nm">${esc(USER.name)}</div>
   <div class="what">for successfully completing <b>${esc(weekLabel(w))}: ${esc(w.title)}</b><br>of the Little Andalus Grade 6 Science Quest program with a score of <b>${pct}%</b>.</div></div>
   <div class="csig"><div><b>${TEACHER}</b>Science Teacher</div><div><b>${PRINCIPAL}</b>School Principal</div></div>
-  <div class="cdate">Andalus International Schools · ${new Date().toLocaleDateString("en-GB", { day:"numeric", month:"long", year:"numeric" })}</div>`;
+  <div class="cdate">${new Date().toLocaleDateString("en-GB", { day:"numeric", month:"long", year:"numeric" })}<br><span style="font-weight:600;opacity:.8">Date</span></div>`;
  $("#cert").classList.add("on");
 }
 $("#cPrint").onclick = () => { try{ window.print(); }catch(e){ toast("Printing is not available here."); } };
