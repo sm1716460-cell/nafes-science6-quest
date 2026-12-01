@@ -3,7 +3,9 @@
 <head>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/jsm/"}}</script>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<script>(function(){var V="1796064166";try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(v&&v!==V&&!sessionStorage.getItem("nafes_rl_"+v)){sessionStorage.setItem("nafes_rl_"+v,"1");location.replace(location.pathname+"?v="+v+location.hash);}}).catch(function(){});}catch(e){}})();</script>
+<script>
+function fmtDT(v){const d=new Date(v);if(isNaN(d))return "–";return d.toLocaleDateString("en-GB")+" · "+d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});}
+(function(){var V="1796149570";try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(v&&v!==V&&!sessionStorage.getItem("nafes_rl_"+v)){sessionStorage.setItem("nafes_rl_"+v,"1");location.replace(location.pathname+"?v="+v+location.hash);}}).catch(function(){});}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Little Andalus Science Quest</title>
@@ -1280,7 +1282,7 @@ function studentsPanel(){
  const S = (TD.students || []).slice().sort((a, b) => a.name.localeCompare(b.name));
  return `<div class="panel" id="stuPanel"><h3 style="margin:0 0 6px">👩‍🎓 Manage students</h3>
   <form class="tform" id="addStu" style="flex-wrap:wrap"><input class="inp" id="asName" placeholder="Student's full name" style="flex:2;min-width:180px"><input class="inp" id="asPass" placeholder="Password (4+ letters)" style="flex:1;min-width:140px"><button class="btn" type="submit">➕ Add student</button></form><div id="asMsg" style="margin:4px 0 8px"></div>
-  <div class="stulist">${S.map(x => `<div class="stucard"><div class="si"><b class="nm" data-stu="${esc(x.name)}">${esc(x.name)}</b><small>Joined ${x.joined ? new Date(x.joined).toLocaleDateString("en-GB") : "–"} · Last active ${x.last ? new Date(x.last).toLocaleDateString("en-GB") : "–"}</small></div>
+  <div class="stulist">${S.map(x => `<div class="stucard"><div class="si"><b class="nm" data-stu="${esc(x.name)}">${esc(x.name)}</b><small>Joined ${x.joined ? new Date(x.joined).toLocaleDateString("en-GB") : "–"} · Last active ${x.last ? fmtDT(x.last) : "–"}</small></div>
    <div class="pwrow"><input class="inp" data-pw="${esc(x.name)}" placeholder="new password"><button class="btn teal" data-setpw="${esc(x.name)}">🔑 Change</button><button class="btn cor" data-del="${esc(x.name)}">🗑️ Delete</button></div></div>`).join("") || `<p>No students yet.</p>`}</div></div>`;
 }
 let AWF = { n: 3, title: "Top Scientist" };
@@ -1385,7 +1387,7 @@ function renderTeacher(){
   <div class="panel"><h3>Class progress — best score per week</h3>
    <p style="margin:0 0 8px;color:#6b5ca8;font-size:13px">Big number = best score · small = first-attempt score and missions done. Tap a name for details.</p>
    <div class="scroll"><table class="grid"><thead><tr><th>Student</th>${WEEKS.map(w => `<th>${esc(w.type === "study" ? "W" + w.n : w.title.replace("Grand ","").replace("Mock Exam ","Mock "))}</th>`).join("")}<th>Last active</th></tr></thead>
-   <tbody>${rows.map(r => `<tr><td class="nm" data-stu="${esc(r.s.name)}">${esc(r.s.name)}</td>${WEEKS.map(w => weekCell(r.atts, w)).join("")}<td>${r.atts.length ? new Date(r.atts[r.atts.length-1].ts).toLocaleDateString("en-GB") : "–"}</td></tr>`).join("") || `<tr><td colspan="16">No students yet.</td></tr>`}</tbody></table></div>
+   <tbody>${rows.map(r => `<tr><td class="nm" data-stu="${esc(r.s.name)}">${esc(r.s.name)}</td>${WEEKS.map(w => weekCell(r.atts, w)).join("")}<td>${r.atts.length ? fmtDT(r.atts[r.atts.length-1].ts) : "–"}</td></tr>`).join("") || `<tr><td colspan="16">No students yet.</td></tr>`}</tbody></table></div>
   </div>
   <div class="panel" id="wsPanel"><h3 style="margin:0 0 4px">⭐ Week stars</h3><p style="margin:0 0 8px;color:#6b5ca8;font-size:13px">For each week: <b>first try</b> of every mission, fewest mistakes (hint = ½ mistake), tie → faster. Only girls who finished <b>all</b> missions of the week. Lock a week to make its top 3 final — late finishers won't change it.</p><div class="wsg tws">${TD.stars ? weekStarsHTML(TD.stars, "", true) : "Loading… ⏳"}</div></div>
   ${goalPanel()}
@@ -5668,7 +5670,7 @@ function makeTVShow(){
   cx.restore();
   cx.fillStyle = "#1a0b40"; cx.beginPath(); cx.ellipse(W / 2, H * 1.02, W * .7, H * .16, 0, 0, 7); cx.fill();
   for (let i = 0; i < 40; i++){ const x = (i / 40) * W + 10, on = (Math.floor(s.t * 4) + i) % 3 === 0; cx.fillStyle = on ? "#ffcf3f" : "rgba(255,207,63,.25)"; cx.beginPath(); cx.arc(x, H - 6, 3, 0, 7); cx.fill(); } }
- window.__tv = s; s.answer = answer;
+ window.__tv = s; s.answer = answer; s.jump = n => { Q.i = n; };
  later(() => splash("📺 THE GRAND SCIENCE SHOW!", `${N} questions from ALL weeks · answer fast for bonus points · 🃏 Mystery Cards every 5 questions · 🏆 Final round = double points!`, "Start the show! 🎬", ask), 300);
  return { update, draw, key(e){ const k = "1234".indexOf(e.key); if (k >= 0 && s.state === "q") answer(k); }, cleanup(){ d.remove(); } };
 }
