@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <script>
 function fmtDT(v){const d=new Date(v);if(isNaN(d))return "–";return d.toLocaleDateString("en-GB")+", "+d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});}
-(function(){var V="1796541519";try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(v&&v!==V&&!sessionStorage.getItem("nafes_rl_"+v)){sessionStorage.setItem("nafes_rl_"+v,"1");location.replace(location.pathname+"?v="+v+location.hash);}}).catch(function(){});}catch(e){}})();</script>
+(function(){var V="1796541957";try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(v&&v!==V&&!sessionStorage.getItem("nafes_rl_"+v)){sessionStorage.setItem("nafes_rl_"+v,"1");location.replace(location.pathname+"?v="+v+location.hash);}}).catch(function(){});}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Little Andalus Science Quest</title>
@@ -917,7 +917,7 @@ $("#fLogin").addEventListener("submit", async e => {
  try{
   const r = await api(mode === "new" ? "register" : "login", { name, pass });
   if (!r.ok) throw new Error(r.error);
-  USER = { name:r.name, token:r.token }; ATT = r.attempts || [];
+  USER = { name:r.name, token:r.token }; store.set("queue", store.get("queue", []).map(x => sameName(x.name, r.name) ? Object.assign(x, { token:r.token }) : x)); ATT = withQueued(r.attempts || [], r.name); setTimeout(() => flushQueue().catch(() => {}), 1500);
   store.set("user", USER); store.set("att_"+USER.name.toLowerCase(), ATT); if (mode === "new") store.del(profKey()); adoptProf(r.profile); setTimeout(checkNewAwards, 2500); api("classGoal", {}).then(g => { if (g && g.ok) setGoalLocal(g.goal); }).catch(() => {});
   $("#lPass").value = $("#lPass2").value = "";
   flushQueue(); enterHome(mode === "new");
@@ -926,6 +926,8 @@ $("#fLogin").addEventListener("submit", async e => {
 });
 
 /* offline queue for results */
+function sameName(a, b){ return String(a || "").trim().toLowerCase() === String(b || "").trim().toLowerCase(); }
+function withQueued(list, name){ const q = store.get("queue", []).filter(x => x && x.attempt && sameName(x.name, name)).map(x => x.attempt); return q.length ? list.concat(q) : list; }
 async function flushQueue(){
  const q = store.get("queue", []); if (!q.length) return;
  const left = [];
@@ -2013,7 +2015,7 @@ async function boot(){
   USER = u; ATT = store.get("att_" + u.name.toLowerCase(), []);
   enterHome(false);
   flushQueue().then(() => api("sync", { name: u.name, token: u.token })).then(r => {
-   if (r && r.ok){ ATT = r.attempts || []; store.set("att_" + u.name.toLowerCase(), ATT); adoptProf(r.profile); if ("goal" in r) setGoalLocal(r.goal); setTimeout(checkNewAwards, 1500); if ($("#home").classList.contains("on")){ renderMap(); updateChips(); } }
+   if (r && r.ok){ ATT = withQueued(r.attempts || [], u.name); store.set("att_" + u.name.toLowerCase(), ATT); adoptProf(r.profile); if ("goal" in r) setGoalLocal(r.goal); setTimeout(checkNewAwards, 1500); if ($("#home").classList.contains("on")){ renderMap(); updateChips(); } }
    else if (r && /log in again/i.test(r.error || "")){ store.del("user"); USER = null; show("login"); }
   }).catch(() => {});
  }
