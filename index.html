@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <script>
 function fmtDT(v){const d=new Date(v);if(isNaN(d))return "–";return d.toLocaleDateString("en-GB")+", "+d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});}
-(function(){var V="1796149825";try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(v&&v!==V&&!sessionStorage.getItem("nafes_rl_"+v)){sessionStorage.setItem("nafes_rl_"+v,"1");location.replace(location.pathname+"?v="+v+location.hash);}}).catch(function(){});}catch(e){}})();</script>
+(function(){var V="1796541519";try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(v&&v!==V&&!sessionStorage.getItem("nafes_rl_"+v)){sessionStorage.setItem("nafes_rl_"+v,"1");location.replace(location.pathname+"?v="+v+location.hash);}}).catch(function(){});}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Little Andalus Science Quest</title>
@@ -709,8 +709,9 @@ async function api(action, data = {}){
  const url = API_URL + "?q=" + encodeURIComponent(payload) + "&t=" + Date.now();
  let res;
  try{
-  if (url.length < 7500) res = await fetch(url, { redirect:"follow" });
-  else res = await fetch(API_URL, { method:"POST", body: payload });
+  const go = () => url.length < 7500 ? fetch(url, { redirect:"follow" }) : fetch(API_URL, { method:"POST", body: payload });
+  try { res = await go(); }
+  catch(e1){ if (action === "submit") throw e1; await new Promise(r => setTimeout(r, 1500)); try { res = await go(); } catch(e2){ await new Promise(r => setTimeout(r, 3000)); res = await go(); } }
  }catch(e){ throw new Error("Can't reach Google Sheets. Check the internet and try again."); }
  if (!res.ok) throw new Error("Network error (" + res.status + ")");
  return res.json();
